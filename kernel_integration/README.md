@@ -99,8 +99,9 @@ sudo python3 kernel_integration/scqos_kernel_exec.py \
   --request transition.json -- /usr/bin/id
 ```
 
-The grant expires after 5 seconds by default and is consumed on the first
-matching exec. A stale, missing, wrong-PID, or wrong-inode grant returns
+The grant expires after 1 second by default. The [launcher](scqos_kernel_exec.py)
+accepts `--ttl-ms` from 100 to 5000 milliseconds. The first matching exec
+consumes the grant. A stale, missing, wrong-PID, or wrong-inode grant returns
 `-EACCES` before execution.
 
 ## Ubuntu and Alpine
